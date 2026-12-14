@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <meta name="apple-mobile-web-app-title" content="Луна">
+  <title>Луна</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/astronomy.browser.min.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 class="brand">
+        <a href="./"><img src="./icon-192.png" width="32" height="32" alt="">Луна</a>
+      </h1>
+      <time id="today"></time>
+    </header>
+    <p id="status" role="status" hidden></p>
+    <noscript>Для расчётов включите JavaScript в браузере.</noscript>
+    <div class="daily">
+      <section class="panel lunar">
+        <h2>Луна сегодня</h2>
+        <div class="phase">
+          <canvas width="200" height="200" id="moon" aria-hidden="true"></canvas>
+          <p id="phase">Загрузка расчёта…</p>
+        </div>
+        <dl class="stats">
+          <div><dt>Освещённость</dt><dd id="fraction">—</dd></div>
+          <div><dt>Лунный день</dt><dd id="lunar-day">—</dd></div>
+        </dl>
+        <details>
+          <summary>Как считается лунный день</summary>
+          <p>Первые 24 часа после астрономического новолуния — первый день. Каждые следующие 24 часа номер увеличивается на один. Для этого способа город не нужен.</p>
+        </details>
+      </section>
+      <section class="panel thought">
+        <h2>Мысль дня</h2>
+        <p id="thought">—</p>
+        <p id="theme" class="muted"></p>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="section-head">
+        <h2>Моя натальная карта</h2>
+      </div>
+      <div id="alena-profile">
+        <p class="muted">Добавьте дату, время и город рождения.</p>
+        <button id="alena" type="button">Заполнить профиль</button>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-head">
+        <h2>Карты близких</h2>
+        <button id="add" type="button">Добавить человека</button>
+      </div>
+      <ul id="relatives"></ul>
+    </section>
+    <footer>Астрологические трактовки предназначены для развлечения и саморефлексии.</footer>
+  </main>
+  <dialog id="editor">
+    <form id="profile-form">
+      <header class="section-head">
+        <h2 id="editor-title">Профиль</h2>
+        <button type="button" class="secondary" data-close>Закрыть</button>
+      </header>
+      <label>Имя<input name="name" required maxlength="80"></label>
+      <label>Дата рождения<input name="date" type="date" min="1900-01-01" required></label>
+      <label class="check"><input name="unknown" type="checkbox"> Время рождения неизвестно</label>
+      <label id="time-field">Время рождения<input name="time" type="time" required></label>
+      <label id="occurrence-field" hidden>Какое из двух одинаковых показаний часов?
+        <select name="occurrence">
+          <option value="">Выберите вариант</option>
+          <option value="0">Первое, до перевода часов</option>
+          <option value="1">Второе, после перевода часов</option>
+        </select>
+      </label>
+      <label>Город рождения
+        <input name="city-search" type="search" maxlength="100" placeholder="Начните вводить название" autocomplete="off" aria-describedby="city-status" required>
+      </label>
+      <p class="muted" id="city-status" role="status" hidden></p>
+      <label id="city-results" hidden>Выберите нужный город
+        <select name="city-result"></select>
+      </label>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button type="submit">Сохранить</button>
+    </form>
+  </dialog>
+  <dialog id="chart">
+    <div class="section-head">
+      <h2 id="chart-name"></h2>
+      <button type="button" class="secondary" data-close>Закрыть</button>
+    </div>
+    <p id="chart-details" class="muted"></p>
+    <figure id="chart-figure" hidden>
+      <canvas id="wheel" width="420" height="420" role="img" aria-label="Схема рассчитанных положений в тропическом зодиаке"></canvas>
+      <figcaption class="muted" id="chart-legend"></figcaption>
+    </figure>
+    <div id="positions"></div>
+    <div class="actions">
+      <button id="edit" type="button">Редактировать</button>
+      <button id="delete" type="button" class="secondary">Удалить профиль</button>
+    </div>
+  </dialog>
+</body>
+</html>
